@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+<rdf:RDF
+    xmlns="http://example.org/caafm/dcco#"
+    xml:base="http://example.org/caafm/dcco"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:owl="http://www.w3.org/2002/07/owl#"
+    xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+
+    <owl:Ontology rdf:about="http://example.org/caafm/dcco">
+        <rdfs:label>MISRA-C DO-178C Core Compliance Ontology (DCCO)</rdfs:label>
+    </owl:Ontology>
+
+    <!-- Classes -->
+    <owl:Class rdf:about="#MISRAStandard"/>
+    <owl:Class rdf:about="#MISRARule"/>
+    <owl:Class rdf:about="#MISRADirective"/>
+    <owl:Class rdf:about="#MISRACategory"/>
+
+    <owl:Class rdf:about="#SoftwareArtifact"/>
+    <owl:Class rdf:about="#SourceFile">
+        <rdfs:subClassOf rdf:resource="#SoftwareArtifact"/>
+    </owl:Class>
+    <owl:Class rdf:about="#HeaderFile">
+        <rdfs:subClassOf rdf:resource="#SoftwareArtifact"/>
+    </owl:Class>
+    <owl:Class rdf:about="#TestCase">
+        <rdfs:subClassOf rdf:resource="#SoftwareArtifact"/>
+    </owl:Class>
+    <owl:Class rdf:about="#ReviewRecord">
+        <rdfs:subClassOf rdf:resource="#SoftwareArtifact"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#DALLevel"/>
+    <owl:Class rdf:about="#DAL_A">
+        <rdfs:subClassOf rdf:resource="#DALLevel"/>
+        <rdfs:subClassOf rdf:resource="#DAL_B"/>
+    </owl:Class>
+    <owl:Class rdf:about="#DAL_B">
+        <rdfs:subClassOf rdf:resource="#DALLevel"/>
+        <rdfs:subClassOf rdf:resource="#DAL_C"/>
+    </owl:Class>
+    <owl:Class rdf:about="#DAL_C">
+        <rdfs:subClassOf rdf:resource="#DALLevel"/>
+        <rdfs:subClassOf rdf:resource="#DAL_D"/>
+    </owl:Class>
+    <owl:Class rdf:about="#DAL_D">
+        <rdfs:subClassOf rdf:resource="#DALLevel"/>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Engineer"/>
+    <owl:Class rdf:about="#ReviewActivity"/>
+    <owl:Class rdf:about="#CheckActivity">
+        <rdfs:subClassOf rdf:resource="#VerificationActivity"/>
+    </owl:Class>
+    <owl:Class rdf:about="#VerificationActivity"/>
+
+    <owl:Class rdf:about="#Violation"/>
+    <owl:Class rdf:about="#NonConformance">
+        <rdfs:subClassOf rdf:resource="#Violation"/>
+    </owl:Class>
+    <owl:Class rdf:about="#ComplianceStatus"/>
+
+    <!-- Category Individuals -->
+    <owl:NamedIndividual rdf:about="#Mandatory">
+        <rdf:type rdf:resource="#MISRACategory"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Required">
+        <rdf:type rdf:resource="#MISRACategory"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#Advisory">
+        <rdf:type rdf:resource="#MISRACategory"/>
+    </owl:NamedIndividual>
+
+    <!-- DAL named individuals -->
+    <owl:NamedIndividual rdf:about="#DAL_A_i">
+        <rdf:type rdf:resource="#DAL_A"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#DAL_B_i">
+        <rdf:type rdf:resource="#DAL_B"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#DAL_C_i">
+        <rdf:type rdf:resource="#DAL_C"/>
+    </owl:NamedIndividual>
+    <owl:NamedIndividual rdf:about="#DAL_D_i">
+        <rdf:type rdf:resource="#DAL_D"/>
+    </owl:NamedIndividual>
+
+    <!-- Object Properties -->
+    <owl:ObjectProperty rdf:about="#hasDAL">
+        <rdfs:domain rdf:resource="#SoftwareArtifact"/>
+        <rdfs:range rdf:resource="#DALLevel"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#violates">
+        <rdfs:domain rdf:resource="#SoftwareArtifact"/>
+        <rdfs:range rdf:resource="#MISRARule"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#isVerifiedBy">
+        <rdfs:domain rdf:resource="#SoftwareArtifact"/>
+        <rdfs:range rdf:resource="#VerificationActivity"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#isReviewedBy">
+        <rdfs:domain rdf:resource="#ReviewActivity"/>
+        <rdfs:range rdf:resource="#Engineer"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#isAuthorOf">
+        <rdfs:domain rdf:resource="#Engineer"/>
+        <rdfs:range rdf:resource="#SoftwareArtifact"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#governs">
+        <rdfs:domain rdf:resource="#MISRARule"/>
+        <rdfs:range rdf:resource="#SoftwareArtifact"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#hasCategory">
+        <rdfs:domain rdf:resource="#MISRARule"/>
+        <rdfs:range rdf:resource="#MISRACategory"/>
+    </owl:ObjectProperty>
+
+    <!-- Extra properties used by requested axioms -->
+    <owl:ObjectProperty rdf:about="#reviews">
+        <rdfs:domain rdf:resource="#ReviewRecord"/>
+        <rdfs:range rdf:resource="#SoftwareArtifact"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#performedBy">
+        <rdfs:domain rdf:resource="#ReviewRecord"/>
+        <rdfs:range rdf:resource="#Engineer"/>
+    </owl:ObjectProperty>
+
+    <owl:ObjectProperty rdf:about="#tracesTo"/>
+
+    <!-- Axiom 1: SourceFile ⊓ ∃hasDAL.DAL_A ⊆ ∃isVerifiedBy.CheckActivity -->
+    <owl:Class rdf:about="#Axiom1_SourceFile_DALA">
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#SourceFile"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#hasDAL"/>
+                <owl:someValuesFrom rdf:resource="#DAL_A"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#isVerifiedBy"/>
+                <owl:someValuesFrom rdf:resource="#CheckActivity"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <!-- Axiom 2: SourceFile ⊓ ∃hasDAL.DAL_A ⊆ ¬∃violates.(MISRARule ⊓ ∃hasCategory.Mandatory) -->
+    <owl:Class rdf:about="#MandatoryMISRARule">
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#MISRARule"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#hasCategory"/>
+                <owl:hasValue rdf:resource="#Mandatory"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="#NoMandatoryViolationForDALA">
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#SourceFile"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#hasDAL"/>
+                <owl:someValuesFrom rdf:resource="#DAL_A"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf>
+            <owl:Class>
+                <owl:complementOf>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="#violates"/>
+                        <owl:someValuesFrom rdf:resource="#MandatoryMISRARule"/>
+                    </owl:Restriction>
+                </owl:complementOf>
+            </owl:Class>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+    <!-- Axiom 3: ReviewRecord ⊓ ∃reviews.(SoftwareArtifact ⊓ ∃hasDAL.DAL_A) ⊆ ∀performedBy.(¬∃isAuthorOf.Self) -->
+    <owl:Class rdf:about="#DALAArtifact">
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#SoftwareArtifact"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#hasDAL"/>
+                <owl:someValuesFrom rdf:resource="#DAL_A"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+    </owl:Class>
+
+    <owl:Class rdf:about="#AuthorOfSelf">
+        <owl:Restriction>
+            <owl:onProperty rdf:resource="#isAuthorOf"/>
+            <owl:hasSelf rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasSelf>
+        </owl:Restriction>
+    </owl:Class>
+
+    <owl:Class rdf:about="#Axiom3_ReviewIndependence">
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="#ReviewRecord"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#reviews"/>
+                <owl:someValuesFrom rdf:resource="#DALAArtifact"/>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="#performedBy"/>
+                <owl:allValuesFrom>
+                    <owl:Class>
+                        <owl:complementOf rdf:resource="#AuthorOfSelf"/>
+                    </owl:Class>
+                </owl:allValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+
+</rdf:RDF>

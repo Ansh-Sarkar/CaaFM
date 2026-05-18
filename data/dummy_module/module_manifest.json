@@ -1,0 +1,99 @@
+{
+  "module_name": "NavComputer_v1",
+  "dal_level": "DAL_A",
+  "standard": "MISRA_C_2012",
+  "version": "1.0.0",
+  "files": [
+    "src/main.c",
+    "src/sensor_fusion.c",
+    "src/trajectory_calc.c",
+    "src/fault_handler.c",
+    "src/telemetry.c"
+  ],
+  "requirements": [
+    {
+      "id": "HLR_001",
+      "text": "The system shall compute vehicle position from sensor data"
+    },
+    {
+      "id": "HLR_002",
+      "text": "The system shall detect and log all fault conditions"
+    },
+    {
+      "id": "HLR_003",
+      "text": "The system shall maintain trajectory to within 10m accuracy"
+    },
+    {
+      "id": "HLR_004",
+      "text": "The system shall transmit telemetry at 10Hz"
+    },
+    {
+      "id": "LLR_001",
+      "text": "sensor_fusion() shall combine accel and gyro data",
+      "traces_to": "HLR_001"
+    },
+    {
+      "id": "LLR_002",
+      "text": "fault_log() shall record fault code and timestamp",
+      "traces_to": "HLR_002"
+    },
+    {
+      "id": "LLR_003",
+      "text": "trajectory_compute_waypoint() shall use fixed-point math",
+      "traces_to": "HLR_003"
+    },
+    {
+      "id": "LLR_004",
+      "text": "telemetry_build_packet() shall include CRC-16",
+      "traces_to": "HLR_004"
+    },
+    {
+      "id": "LLR_005",
+      "text": "sensor_self_test() shall verify all axes before flight",
+      "traces_to": "HLR_001"
+    },
+    {
+      "id": "LLR_006",
+      "text": "fault_handle_critical() shall trigger safe mode",
+      "traces_to": "HLR_002"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "TC_001",
+      "name": "Sensor Fusion Nominal",
+      "covers": "LLR_001",
+      "expected": "PASS"
+    },
+    {
+      "id": "TC_002",
+      "name": "Fault Logging Overflow",
+      "covers": "LLR_002",
+      "expected": "PASS"
+    },
+    {
+      "id": "TC_003",
+      "name": "Trajectory Boundary",
+      "covers": "LLR_003",
+      "expected": "PASS"
+    },
+    {
+      "id": "TC_004",
+      "name": "Telemetry CRC Validation",
+      "covers": "LLR_004",
+      "expected": "PASS"
+    },
+    {
+      "id": "TC_005",
+      "name": "Self Test All Axes",
+      "covers": "LLR_005",
+      "expected": "PASS"
+    },
+    {
+      "id": "TC_006",
+      "name": "Critical Fault Safe Mode",
+      "covers": "LLR_006",
+      "expected": "FAIL"
+    }
+  ]
+}

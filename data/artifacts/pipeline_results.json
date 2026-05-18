@@ -1,0 +1,2490 @@
+{
+  "parser": {
+    "fault_handler.c": {
+      "filename": "fault_handler.c",
+      "functions": [
+        {
+          "name": "fault_init",
+          "return_type": "void",
+          "params": [],
+          "start_line": 12,
+          "end_line": 26,
+          "lines_of_code": 15,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 2,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "fault_log",
+          "return_type": "void",
+          "params": [
+            "nav_uint16_t fault_code",
+            "FaultSeverity_e severity",
+            "nav_uint32_t timestamp_ms"
+          ],
+          "start_line": 35,
+          "end_line": 59,
+          "lines_of_code": 25,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 3,
+          "has_multiple_returns": false,
+          "violations_annotated": [
+            "R11.3",
+            "R2.2"
+          ]
+        },
+        {
+          "name": "fault_get_active",
+          "return_type": "FaultStatus_t",
+          "params": [],
+          "start_line": 66,
+          "end_line": 69,
+          "lines_of_code": 4,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 1,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "fault_clear",
+          "return_type": "void",
+          "params": [],
+          "start_line": 74,
+          "end_line": 79,
+          "lines_of_code": 6,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 1,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "fault_handle_critical",
+          "return_type": "void",
+          "params": [
+            "const FaultStatus_t * status"
+          ],
+          "start_line": 86,
+          "end_line": 107,
+          "lines_of_code": 22,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 4,
+          "has_multiple_returns": true,
+          "violations_annotated": [
+            "R2.1"
+          ]
+        }
+      ],
+      "global_variables": [
+        {
+          "name": "g_write_idx",
+          "type": "nav_uint16_t",
+          "is_static": true,
+          "line": 5
+        },
+        {
+          "name": "g_active_fault",
+          "type": "FaultStatus_t",
+          "is_static": true,
+          "line": 6
+        },
+        {
+          "name": "g_safe_mode",
+          "type": "nav_uint8_t",
+          "is_static": true,
+          "line": 7
+        }
+      ],
+      "includes": [
+        "fault_handler.h",
+        "nav_constants.h"
+      ],
+      "violation_comments": [
+        {
+          "line": 38,
+          "rule_id": "R2.2",
+          "description": "Dead code: result of assignment never used */"
+        },
+        {
+          "line": 53,
+          "rule_id": "R11.3",
+          "description": "Cast from pointer to integer type */"
+        },
+        {
+          "line": 91,
+          "rule_id": "R2.1",
+          "description": "Unreachable code after unconditional return */"
+        }
+      ]
+    },
+    "main.c": {
+      "filename": "main.c",
+      "functions": [
+        {
+          "name": "run_nav_cycle",
+          "return_type": "void",
+          "params": [
+            "NavState_t * nav_state",
+            "nav_uint32_t loop_time_ms"
+          ],
+          "start_line": 38,
+          "end_line": 65,
+          "lines_of_code": 28,
+          "calls": [
+            "fault_get_active",
+            "fault_handle_critical",
+            "fault_log",
+            "sensor_read",
+            "telemetry_build_packet",
+            "telemetry_send",
+            "trajectory_update"
+          ],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 4,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "main",
+          "return_type": "int",
+          "params": [],
+          "start_line": 72,
+          "end_line": 130,
+          "lines_of_code": 59,
+          "calls": [
+            "fault_get_active",
+            "fault_init",
+            "fault_log",
+            "run_nav_cycle",
+            "sensor_calibrate",
+            "sensor_init",
+            "sensor_self_test",
+            "trajectory_init"
+          ],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 9,
+          "has_multiple_returns": true,
+          "violations_annotated": [
+            "R14.4",
+            "R21.6"
+          ]
+        }
+      ],
+      "global_variables": [],
+      "includes": [
+        "stdio.h",
+        "nav_constants.h",
+        "nav_types.h",
+        "sensor_interface.h",
+        "trajectory.h",
+        "fault_handler.h"
+      ],
+      "violation_comments": [
+        {
+          "line": 99,
+          "rule_id": "R14.4",
+          "description": "Condition of if-statement not essentially boolean */"
+        },
+        {
+          "line": 109,
+          "rule_id": "R21.6",
+          "description": "Use of banned standard library function */"
+        }
+      ]
+    },
+    "sensor_fusion.c": {
+      "filename": "sensor_fusion.c",
+      "functions": [
+        {
+          "name": "low_pass",
+          "return_type": "nav_float32_t",
+          "params": [
+            "nav_float32_t prev",
+            "nav_float32_t current",
+            "nav_float32_t alpha"
+          ],
+          "start_line": 18,
+          "end_line": 21,
+          "lines_of_code": 4,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 1,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "integrate_gyro",
+          "return_type": "void",
+          "params": [
+            "NavState_t * state",
+            "const SensorData_t * sample",
+            "nav_float32_t dt_s"
+          ],
+          "start_line": 30,
+          "end_line": 35,
+          "lines_of_code": 6,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 1,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "complementary_attitude",
+          "return_type": "void",
+          "params": [
+            "NavState_t * state",
+            "const SensorData_t * sample"
+          ],
+          "start_line": 43,
+          "end_line": 51,
+          "lines_of_code": 9,
+          "calls": [
+            "low_pass"
+          ],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 1,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "propagate_state",
+          "return_type": "void",
+          "params": [
+            "NavState_t * state",
+            "const SensorData_t * sample",
+            "nav_float32_t dt_s"
+          ],
+          "start_line": 60,
+          "end_line": 69,
+          "lines_of_code": 10,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 1,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "sensor_init",
+          "return_type": "nav_int32_t",
+          "params": [],
+          "start_line": 76,
+          "end_line": 83,
+          "lines_of_code": 8,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 1,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "sensor_read",
+          "return_type": "nav_int32_t",
+          "params": [
+            "SensorData_t * out_data"
+          ],
+          "start_line": 91,
+          "end_line": 139,
+          "lines_of_code": 49,
+          "calls": [
+            "complementary_attitude",
+            "integrate_gyro",
+            "low_pass",
+            "propagate_state"
+          ],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 5,
+          "has_multiple_returns": true,
+          "violations_annotated": [
+            "R10.1",
+            "R12.1",
+            "R18.1"
+          ]
+        },
+        {
+          "name": "sensor_calibrate",
+          "return_type": "nav_int32_t",
+          "params": [],
+          "start_line": 146,
+          "end_line": 152,
+          "lines_of_code": 7,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 1,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "sensor_self_test",
+          "return_type": "nav_int32_t",
+          "params": [],
+          "start_line": 159,
+          "end_line": 173,
+          "lines_of_code": 15,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 3,
+          "has_multiple_returns": true,
+          "violations_annotated": []
+        },
+        {
+          "name": "sensor_get_status",
+          "return_type": "nav_uint32_t",
+          "params": [],
+          "start_line": 180,
+          "end_line": 183,
+          "lines_of_code": 4,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 1,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        }
+      ],
+      "global_variables": [
+        {
+          "name": "g_last_sensor",
+          "type": "SensorData_t",
+          "is_static": true,
+          "line": 4
+        },
+        {
+          "name": "g_nav_state",
+          "type": "NavState_t",
+          "is_static": true,
+          "line": 5
+        },
+        {
+          "name": "g_status_word",
+          "type": "nav_uint32_t",
+          "is_static": true,
+          "line": 6
+        },
+        {
+          "name": "g_initialized",
+          "type": "nav_uint8_t",
+          "is_static": true,
+          "line": 8
+        }
+      ],
+      "includes": [
+        "sensor_interface.h",
+        "nav_constants.h"
+      ],
+      "violation_comments": [
+        {
+          "line": 118,
+          "rule_id": "R10.1",
+          "description": "Implicit conversion of signed to unsigned in expression */"
+        },
+        {
+          "line": 121,
+          "rule_id": "R12.1",
+          "description": "Missing parentheses in expression relying on operator precedence */"
+        },
+        {
+          "line": 126,
+          "rule_id": "R18.1",
+          "description": "Array index potentially out of bounds */"
+        }
+      ]
+    },
+    "telemetry.c": {
+      "filename": "telemetry.c",
+      "functions": [
+        {
+          "name": "telemetry_crc16",
+          "return_type": "nav_uint16_t",
+          "params": [
+            "const nav_uint8_t * data",
+            "nav_uint16_t length"
+          ],
+          "start_line": 11,
+          "end_line": 33,
+          "lines_of_code": 23,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 4,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "telemetry_build_packet",
+          "return_type": "nav_int32_t",
+          "params": [
+            "const NavState_t * nav_state",
+            "const FaultStatus_t * fault_status",
+            "nav_uint8_t * out_packet",
+            "nav_uint16_t * io_len"
+          ],
+          "start_line": 44,
+          "end_line": 80,
+          "lines_of_code": 37,
+          "calls": [
+            "telemetry_crc16"
+          ],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 3,
+          "has_multiple_returns": true,
+          "violations_annotated": [
+            "R17.3"
+          ]
+        },
+        {
+          "name": "telemetry_send",
+          "return_type": "nav_int32_t",
+          "params": [
+            "const nav_uint8_t * packet",
+            "nav_uint16_t length"
+          ],
+          "start_line": 89,
+          "end_line": 107,
+          "lines_of_code": 19,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 4,
+          "has_multiple_returns": true,
+          "violations_annotated": []
+        }
+      ],
+      "global_variables": [],
+      "includes": [
+        "nav_types.h",
+        "nav_constants.h"
+      ],
+      "violation_comments": [
+        {
+          "line": 78,
+          "rule_id": "R17.3",
+          "description": "Implicit function declaration (function called without prototype) */"
+        },
+        {
+          "line": 115,
+          "rule_id": "R8.4",
+          "description": "Missing function prototype visible before definition */"
+        }
+      ]
+    },
+    "trajectory_calc.c": {
+      "filename": "trajectory_calc.c",
+      "functions": [
+        {
+          "name": "abs_i32",
+          "return_type": "nav_int32_t",
+          "params": [
+            "nav_int32_t value"
+          ],
+          "start_line": 14,
+          "end_line": 17,
+          "lines_of_code": 4,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 2,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "trajectory_init",
+          "return_type": "void",
+          "params": [],
+          "start_line": 22,
+          "end_line": 35,
+          "lines_of_code": 14,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 2,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "trajectory_update",
+          "return_type": "void",
+          "params": [
+            "const NavState_t * nav_state"
+          ],
+          "start_line": 42,
+          "end_line": 57,
+          "lines_of_code": 16,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 3,
+          "has_multiple_returns": false,
+          "violations_annotated": [
+            "R1.3"
+          ]
+        },
+        {
+          "name": "fixed_distance_mm",
+          "return_type": "nav_uint32_t",
+          "params": [
+            "const TrajectoryPoint_t * a",
+            "const TrajectoryPoint_t * b"
+          ],
+          "start_line": 66,
+          "end_line": 72,
+          "lines_of_code": 7,
+          "calls": [
+            "abs_i32"
+          ],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 1,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        },
+        {
+          "name": "trajectory_compute_waypoint",
+          "return_type": "nav_int32_t",
+          "params": [
+            "nav_uint16_t index",
+            "TrajectoryPoint_t * out_point"
+          ],
+          "start_line": 81,
+          "end_line": 120,
+          "lines_of_code": 40,
+          "calls": [],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 4,
+          "has_multiple_returns": true,
+          "violations_annotated": [
+            "R10.3",
+            "R15.5"
+          ]
+        },
+        {
+          "name": "trajectory_validate",
+          "return_type": "nav_uint8_t",
+          "params": [],
+          "start_line": 127,
+          "end_line": 146,
+          "lines_of_code": 20,
+          "calls": [
+            "fixed_distance_mm"
+          ],
+          "reads_globals": [],
+          "writes_globals": [],
+          "cyclomatic_complexity": 4,
+          "has_multiple_returns": false,
+          "violations_annotated": []
+        }
+      ],
+      "global_variables": [
+        {
+          "name": "g_waypoint_count",
+          "type": "nav_uint16_t",
+          "is_static": true,
+          "line": 5
+        },
+        {
+          "name": "g_current_time_ms",
+          "type": "nav_uint32_t",
+          "is_static": true,
+          "line": 6
+        }
+      ],
+      "includes": [
+        "trajectory.h",
+        "nav_constants.h"
+      ],
+      "violation_comments": [
+        {
+          "line": 54,
+          "rule_id": "R1.3",
+          "description": "Undefined behavior: pointer arithmetic on array boundary */"
+        },
+        {
+          "line": 90,
+          "rule_id": "R15.5",
+          "description": "Function has more than one exit point */"
+        },
+        {
+          "line": 94,
+          "rule_id": "R15.5",
+          "description": "Function has more than one exit point */"
+        },
+        {
+          "line": 112,
+          "rule_id": "R10.3",
+          "description": "Assignment of wider essential type to narrower */"
+        }
+      ]
+    }
+  },
+  "hypergraph_summary": {
+    "node_count": 699,
+    "edge_count": 3136,
+    "nodes_by_layer": {
+      "normative": 170,
+      "specification": 17,
+      "implementation": 45,
+      "vv": 41,
+      "process": 426
+    },
+    "edges_by_type": {
+      "Contains": 299,
+      "AppliesTo": 443,
+      "Requires": 296,
+      "Governs": 637,
+      "AllocatedTo": 4,
+      "DecomposesInto": 6,
+      "Mitigates": 8,
+      "Traces": 6,
+      "Implements": 47,
+      "Defines": 9,
+      "DependsOn": 14,
+      "Calls": 15,
+      "Detects": 22,
+      "Verifies": 6,
+      "Reviews": 4,
+      "Executed": 200,
+      "Modified": 200,
+      "Created": 200,
+      "SatisfiedBy": 22,
+      "Provenance": 698
+    },
+    "hypergraph_density": 4.4864,
+    "traceability": {
+      "total_llr": 6,
+      "traced_llr": 6,
+      "dangling_llr": [],
+      "coverage_pct": 100.0
+    },
+    "structural": {
+      "betweenness_centrality": {
+        "FUNC_fault_init": 1.0277365541226624e-06,
+        "FUNC_fault_log": 1.301799635222039e-05,
+        "FUNC_fault_get_active": 2.055473108245325e-06,
+        "FUNC_fault_clear": 0.0,
+        "FUNC_fault_handle_critical": 1.6238237555138066e-05,
+        "FUNC_run_nav_cycle": 9.934786689852403e-06,
+        "FUNC_main": 1.0619944392600844e-05,
+        "FUNC_low_pass": 0.0,
+        "FUNC_integrate_gyro": 0.0,
+        "FUNC_complementary_attitude": 0.0,
+        "FUNC_propagate_state": 0.0,
+        "FUNC_sensor_init": 0.0,
+        "FUNC_sensor_read": 2.6035992704440782e-05,
+        "FUNC_sensor_calibrate": 0.0,
+        "FUNC_sensor_self_test": 2.7406308109937664e-06,
+        "FUNC_sensor_get_status": 0.0,
+        "FUNC_telemetry_crc16": 4.023211795244501e-05,
+        "FUNC_telemetry_build_packet": 4.8454010385426305e-05,
+        "FUNC_telemetry_send": 4.023211795244501e-05,
+        "FUNC_abs_i32": 0.0,
+        "FUNC_trajectory_init": 0.0,
+        "FUNC_trajectory_update": 0.0,
+        "FUNC_fixed_distance_mm": 1.3703154054968832e-06,
+        "FUNC_trajectory_compute_waypoint": 2.7406308109937664e-06,
+        "FUNC_trajectory_validate": 0.0
+      },
+      "pagerank": {
+        "FUNC_fault_init": 0.00042653774333052273,
+        "FUNC_fault_log": 0.0010908590347476347,
+        "FUNC_fault_get_active": 0.0005333204102629832,
+        "FUNC_fault_clear": 0.00032431948601686293,
+        "FUNC_fault_handle_critical": 0.000910499041145821,
+        "FUNC_run_nav_cycle": 0.0007533440226480487,
+        "FUNC_main": 0.0009614615325667744,
+        "FUNC_low_pass": 0.0005428686977115185,
+        "FUNC_integrate_gyro": 0.00042746546689408386,
+        "FUNC_complementary_attitude": 0.0005428686977115185,
+        "FUNC_propagate_state": 0.00042746546689408386,
+        "FUNC_sensor_init": 0.00032534071997526986,
+        "FUNC_sensor_read": 0.001440813410505802,
+        "FUNC_sensor_calibrate": 0.00032534071997526986,
+        "FUNC_sensor_self_test": 0.0007110073037945154,
+        "FUNC_sensor_get_status": 0.00032534071997526986,
+        "FUNC_telemetry_crc16": 0.0004353700109907669,
+        "FUNC_telemetry_build_packet": 0.0009194079742136601,
+        "FUNC_telemetry_send": 0.0003236701970006557,
+        "FUNC_abs_i32": 0.0004470641425605584,
+        "FUNC_trajectory_init": 0.0003242851504352571,
+        "FUNC_trajectory_update": 0.0004316787793671777,
+        "FUNC_fixed_distance_mm": 0.0005776674135923891,
+        "FUNC_trajectory_compute_waypoint": 0.0009127613065899387,
+        "FUNC_trajectory_validate": 0.0004470641425605584
+      },
+      "coupling_score": {
+        "COMP_fault_handler.c": 2,
+        "COMP_main.c": 6,
+        "COMP_sensor_fusion.c": 2,
+        "COMP_telemetry.c": 2,
+        "COMP_trajectory_calc.c": 2
+      },
+      "hotspots": [
+        "FUNC_telemetry_crc16",
+        "FUNC_telemetry_build_packet",
+        "FUNC_telemetry_send"
+      ]
+    },
+    "unimplemented_requirements": [],
+    "compliance": {
+      "total_rules_applicable": 148,
+      "rules_violated": 13,
+      "violations_by_category": {
+        "mandatory": 1,
+        "required": 11,
+        "advisory": 10
+      },
+      "violations_by_file": {
+        "fault_handler.c": 4,
+        "main.c": 4,
+        "sensor_fusion.c": 5,
+        "telemetry.c": 4,
+        "trajectory_calc.c": 5
+      },
+      "compliance_percentage": 91.22,
+      "dal_a_compliant": false
+    },
+    "coverage": {
+      "total_requirements": 6,
+      "covered_requirements": 6,
+      "coverage_pct": 100.0,
+      "uncovered_requirements": [],
+      "test_pass_rate": 83.33,
+      "violations_by_rule": {
+        "R2.2": 1,
+        "R11.3": 1,
+        "R15.5": 9,
+        "R2.1": 1,
+        "R14.4": 1,
+        "R21.6": 2,
+        "R10.1": 1,
+        "R12.1": 1,
+        "R18.1": 1,
+        "R17.3": 1,
+        "R8.4": 1,
+        "R1.3": 1,
+        "R10.3": 1
+      }
+    },
+    "stale_evidence": [],
+    "event_count": 200
+  },
+  "dl_reasoner": {
+    "ontology_iri": "http://example.org/caafm/dcco#",
+    "artifact_count": 5,
+    "review_count": 2,
+    "violations": [
+      {
+        "rule": "Axiom_Independence",
+        "artifact": "artifact_sensor_fusion_c",
+        "severity": "high",
+        "explanation": "Reviewer eng_Alice is also author for DAL_A artifact."
+      }
+    ],
+    "inferences": [
+      {
+        "fact": "CriticalityPropagation",
+        "artifact": "fault_handler.c",
+        "inferred_dal": "DAL_A",
+        "explanation": "Artifact retains highest criticality and propagates DAL_A constraints to linked activities."
+      },
+      {
+        "fact": "CriticalityPropagation",
+        "artifact": "main.c",
+        "inferred_dal": "DAL_A",
+        "explanation": "Artifact retains highest criticality and propagates DAL_A constraints to linked activities."
+      },
+      {
+        "fact": "CriticalityPropagation",
+        "artifact": "sensor_fusion.c",
+        "inferred_dal": "DAL_A",
+        "explanation": "Artifact retains highest criticality and propagates DAL_A constraints to linked activities."
+      },
+      {
+        "fact": "CriticalityPropagation",
+        "artifact": "telemetry.c",
+        "inferred_dal": "DAL_A",
+        "explanation": "Artifact retains highest criticality and propagates DAL_A constraints to linked activities."
+      },
+      {
+        "fact": "CriticalityPropagation",
+        "artifact": "trajectory_calc.c",
+        "inferred_dal": "DAL_A",
+        "explanation": "Artifact retains highest criticality and propagates DAL_A constraints to linked activities."
+      }
+    ],
+    "summary": {
+      "violation_count": 1,
+      "inference_count": 5,
+      "status": "non_compliant"
+    }
+  },
+  "misra": {
+    "violations": [
+      {
+        "rule_id": "R2.2",
+        "file": "fault_handler.c",
+        "line": 38,
+        "function": "fault_log",
+        "severity": "required",
+        "description": "MISRA-C R2.2 violation detected: Dead code: result of assignment never used */",
+        "code_snippet": "temp = timestamp_ms; /* VIOLATION: MISRA-C Rule 2.2 - Dead code: result of assignment never used */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R11.3",
+        "file": "fault_handler.c",
+        "line": 53,
+        "function": "fault_log",
+        "severity": "required",
+        "description": "MISRA-C R11.3 violation detected: Cast from pointer to integer type */",
+        "code_snippet": "nav_uint32_t ring_addr = (nav_uint32_t)&g_fault_ring[g_write_idx]; /* VIOLATION: MISRA-C Rule 11.3 - Cast from pointer to integer type */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R15.5",
+        "file": "fault_handler.c",
+        "line": 86,
+        "function": "fault_handle_critical",
+        "severity": "advisory",
+        "description": "Function has multiple return points",
+        "code_snippet": "void fault_handle_critical(const FaultStatus_t * status)",
+        "detected_by": "ast_heuristic",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R2.1",
+        "file": "fault_handler.c",
+        "line": 91,
+        "function": "fault_handle_critical",
+        "severity": "required",
+        "description": "MISRA-C R2.1 violation detected: Unreachable code after unconditional return */",
+        "code_snippet": "g_safe_mode = 0U; /* VIOLATION: MISRA-C Rule 2.1 - Unreachable code after unconditional return */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R15.5",
+        "file": "main.c",
+        "line": 72,
+        "function": "main",
+        "severity": "advisory",
+        "description": "Function has multiple return points",
+        "code_snippet": "int main(void)",
+        "detected_by": "ast_heuristic",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R14.4",
+        "file": "main.c",
+        "line": 99,
+        "function": "main",
+        "severity": "required",
+        "description": "MISRA-C R14.4 violation detected: Condition of if-statement not essentially boolean */",
+        "code_snippet": "if (fault_get_active().severity) /* VIOLATION: MISRA-C Rule 14.4 - Condition of if-statement not essentially boolean */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R21.6",
+        "file": "main.c",
+        "line": 106,
+        "function": "UNKNOWN",
+        "severity": "required",
+        "description": "Use of printf/scanf family banned under MISRA-C Rule 21.6",
+        "code_snippet": "printf(\"NAV DBG: loop=%ld alt=%.2f yaw=%.2f\\n\",",
+        "detected_by": "regex",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R21.6",
+        "file": "main.c",
+        "line": 109,
+        "function": "main",
+        "severity": "required",
+        "description": "MISRA-C R21.6 violation detected: Use of banned standard library function */",
+        "code_snippet": "(double)nav_state.attitude_yaw_deg); /* VIOLATION: MISRA-C Rule 21.6 - Use of banned standard library function */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R15.5",
+        "file": "sensor_fusion.c",
+        "line": 91,
+        "function": "sensor_read",
+        "severity": "advisory",
+        "description": "Function has multiple return points",
+        "code_snippet": "nav_int32_t sensor_read(SensorData_t * out_data)",
+        "detected_by": "ast_heuristic",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R10.1",
+        "file": "sensor_fusion.c",
+        "line": 118,
+        "function": "sensor_read",
+        "severity": "required",
+        "description": "MISRA-C R10.1 violation detected: Implicit conversion of signed to unsigned in expression */",
+        "code_snippet": "i = (nav_uint16_t)((signed_temp + 8) * 2U); /* VIOLATION: MISRA-C Rule 10.1 - Implicit conversion of signed to unsigned in expression */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R12.1",
+        "file": "sensor_fusion.c",
+        "line": 121,
+        "function": "sensor_read",
+        "severity": "advisory",
+        "description": "MISRA-C R12.1 violation detected: Missing parentheses in expression relying on operator precedence */",
+        "code_snippet": "if (g_last_sensor.accel_x_mps2 + g_last_sensor.accel_y_mps2 * 0.5F > MAX_ACCEL_MPS2) /* VIOLATION: MISRA-C Rule 12.1 - Missing parentheses in expression relying on operator precedence */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R18.1",
+        "file": "sensor_fusion.c",
+        "line": 126,
+        "function": "sensor_read",
+        "severity": "required",
+        "description": "MISRA-C R18.1 violation detected: Array index potentially out of bounds */",
+        "code_snippet": "fusion_window[SENSOR_BUFFER_SIZE] = 0U; /* VIOLATION: MISRA-C Rule 18.1 - Array index potentially out of bounds */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R15.5",
+        "file": "sensor_fusion.c",
+        "line": 159,
+        "function": "sensor_self_test",
+        "severity": "advisory",
+        "description": "Function has multiple return points",
+        "code_snippet": "nav_int32_t sensor_self_test(void)",
+        "detected_by": "ast_heuristic",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R15.5",
+        "file": "telemetry.c",
+        "line": 44,
+        "function": "telemetry_build_packet",
+        "severity": "advisory",
+        "description": "Function has multiple return points",
+        "code_snippet": "nav_int32_t telemetry_build_packet(",
+        "detected_by": "ast_heuristic",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R17.3",
+        "file": "telemetry.c",
+        "line": 78,
+        "function": "telemetry_build_packet",
+        "severity": "required",
+        "description": "MISRA-C R17.3 violation detected: Implicit function declaration (function called without prototype) */",
+        "code_snippet": "telemetry_debug_dump(out_packet, idx); /* VIOLATION: MISRA-C Rule 17.3 - Implicit function declaration (function called without prototype) */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R15.5",
+        "file": "telemetry.c",
+        "line": 89,
+        "function": "telemetry_send",
+        "severity": "advisory",
+        "description": "Function has multiple return points",
+        "code_snippet": "nav_int32_t telemetry_send(const nav_uint8_t * packet, nav_uint16_t length)",
+        "detected_by": "ast_heuristic",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R8.4",
+        "file": "telemetry.c",
+        "line": 115,
+        "function": "GLOBAL",
+        "severity": "required",
+        "description": "MISRA-C R8.4 violation detected: Missing function prototype visible before definition */",
+        "code_snippet": "void telemetry_debug_dump(const nav_uint8_t * data, nav_uint16_t length) /* VIOLATION: MISRA-C Rule 8.4 - Missing function prototype visible before definition */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R1.3",
+        "file": "trajectory_calc.c",
+        "line": 54,
+        "function": "trajectory_update",
+        "severity": "mandatory",
+        "description": "MISRA-C R1.3 violation detected: Undefined behavior: pointer arithmetic on array boundary */",
+        "code_snippet": "tail = tail + 1; /* VIOLATION: MISRA-C Rule 1.3 - Undefined behavior: pointer arithmetic on array boundary */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R15.5",
+        "file": "trajectory_calc.c",
+        "line": 81,
+        "function": "trajectory_compute_waypoint",
+        "severity": "advisory",
+        "description": "Function has multiple return points",
+        "code_snippet": "nav_int32_t trajectory_compute_waypoint(nav_uint16_t index, TrajectoryPoint_t * out_point)",
+        "detected_by": "ast_heuristic",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R15.5",
+        "file": "trajectory_calc.c",
+        "line": 90,
+        "function": "trajectory_compute_waypoint",
+        "severity": "advisory",
+        "description": "MISRA-C R15.5 violation detected: Function has more than one exit point */",
+        "code_snippet": "return -1; /* VIOLATION: MISRA-C Rule 15.5 - Function has more than one exit point */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R15.5",
+        "file": "trajectory_calc.c",
+        "line": 94,
+        "function": "trajectory_compute_waypoint",
+        "severity": "advisory",
+        "description": "MISRA-C R15.5 violation detected: Function has more than one exit point */",
+        "code_snippet": "return -2; /* VIOLATION: MISRA-C Rule 15.5 - Function has more than one exit point */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      },
+      {
+        "rule_id": "R10.3",
+        "file": "trajectory_calc.c",
+        "line": 112,
+        "function": "trajectory_compute_waypoint",
+        "severity": "required",
+        "description": "MISRA-C R10.3 violation detected: Assignment of wider essential type to narrower */",
+        "code_snippet": "nav_int16_t narrow_metric = (nav_int16_t)wide_quality_metric; /* VIOLATION: MISRA-C Rule 10.3 - Assignment of wider essential type to narrower */",
+        "detected_by": "pattern_match",
+        "suppressed": false
+      }
+    ],
+    "score": {
+      "total_rules_applicable": 148,
+      "rules_violated": 13,
+      "violations_by_category": {
+        "mandatory": 1,
+        "required": 11,
+        "advisory": 10
+      },
+      "violations_by_file": {
+        "fault_handler.c": 4,
+        "main.c": 4,
+        "sensor_fusion.c": 5,
+        "telemetry.c": 4,
+        "trajectory_calc.c": 5
+      },
+      "compliance_percentage": 91.22,
+      "dal_a_compliant": false
+    }
+  },
+  "ltl": {
+    "LTL_001": {
+      "violations": [
+        {
+          "artifact": "sensor_fusion.c",
+          "event_id": "EVT_001",
+          "timestamp": "2024-01-15T09:43:00",
+          "description": "Commit/Merge occurred before any review in artifact trace"
+        },
+        {
+          "artifact": "trajectory_calc.c",
+          "event_id": "EVT_005",
+          "timestamp": "2024-01-16T07:05:00",
+          "description": "Commit/Merge occurred before any review in artifact trace"
+        },
+        {
+          "artifact": "trajectory_calc.c",
+          "event_id": "EVT_009",
+          "timestamp": "2024-01-17T03:31:00",
+          "description": "Commit/Merge occurred before any review in artifact trace"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_017",
+          "timestamp": "2024-01-18T20:26:00",
+          "description": "Commit/Merge occurred before any review in artifact trace"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_025",
+          "timestamp": "2024-01-20T15:19:00",
+          "description": "Commit/Merge occurred before any review in artifact trace"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_033",
+          "timestamp": "2024-01-20T22:52:00",
+          "description": "Commit/Merge occurred before any review in artifact trace"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_041",
+          "timestamp": "2024-01-21T06:30:00",
+          "description": "Commit/Merge occurred before any review in artifact trace"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_057",
+          "timestamp": "2024-01-21T19:26:00",
+          "description": "Commit/Merge occurred before any review in artifact trace"
+        }
+      ],
+      "compliant_count": 192,
+      "violation_count": 8
+    },
+    "LTL_002": {
+      "violations": [
+        {
+          "artifact": "sensor_fusion.c",
+          "event_id": "EVT_053",
+          "timestamp": "2024-01-21T15:30:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "sensor_fusion.c",
+          "event_id": "EVT_061",
+          "timestamp": "2024-01-21T23:09:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "sensor_fusion.c",
+          "event_id": "EVT_065",
+          "timestamp": "2024-01-22T20:31:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "sensor_fusion.c",
+          "event_id": "EVT_069",
+          "timestamp": "2024-01-23T17:45:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "sensor_fusion.c",
+          "event_id": "EVT_188",
+          "timestamp": "2024-02-01T12:13:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "sensor_fusion.c",
+          "event_id": "EVT_196",
+          "timestamp": "2024-02-01T12:37:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "trajectory_calc.c",
+          "event_id": "EVT_171",
+          "timestamp": "2024-02-01T07:13:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "trajectory_calc.c",
+          "event_id": "EVT_189",
+          "timestamp": "2024-02-01T12:16:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "trajectory_calc.c",
+          "event_id": "EVT_190",
+          "timestamp": "2024-02-01T12:19:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "trajectory_calc.c",
+          "event_id": "EVT_193",
+          "timestamp": "2024-02-01T12:28:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "trajectory_calc.c",
+          "event_id": "EVT_199",
+          "timestamp": "2024-02-01T12:46:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "fault_handler.c",
+          "event_id": "EVT_021",
+          "timestamp": "2024-01-19T18:20:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "fault_handler.c",
+          "event_id": "EVT_037",
+          "timestamp": "2024-01-21T02:48:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "fault_handler.c",
+          "event_id": "EVT_049",
+          "timestamp": "2024-01-21T13:07:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "fault_handler.c",
+          "event_id": "EVT_185",
+          "timestamp": "2024-02-01T12:04:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "fault_handler.c",
+          "event_id": "EVT_187",
+          "timestamp": "2024-02-01T12:10:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "fault_handler.c",
+          "event_id": "EVT_197",
+          "timestamp": "2024-02-01T12:40:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_109",
+          "timestamp": "2024-01-28T00:35:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_121",
+          "timestamp": "2024-01-28T10:32:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_125",
+          "timestamp": "2024-01-28T15:04:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_183",
+          "timestamp": "2024-02-01T11:30:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_191",
+          "timestamp": "2024-02-01T12:22:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_194",
+          "timestamp": "2024-02-01T12:31:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_195",
+          "timestamp": "2024-02-01T12:34:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        },
+        {
+          "artifact": "main.c",
+          "event_id": "EVT_198",
+          "timestamp": "2024-02-01T12:43:00",
+          "description": "No TEST_RUN observed within 72h after COMMIT"
+        }
+      ],
+      "compliant_count": 175,
+      "violation_count": 25
+    },
+    "LTL_003": {
+      "violations": [],
+      "compliant_count": 200,
+      "violation_count": 0
+    },
+    "overall_process_compliant": false
+  },
+  "gnn_training": {
+    "train_losses": [
+      240.591564676036,
+      210.28066817573878,
+      176.57217672596806,
+      155.62008633820906,
+      172.3076636272928,
+      171.22854647429094,
+      164.68566032077956,
+      153.2257551110309,
+      162.48664955470872,
+      153.1604173079781,
+      164.2730832307235,
+      164.9946226037067,
+      169.45696988313094,
+      164.3087907874066,
+      159.8736114501953,
+      161.67303400454313,
+      167.30051720660666,
+      161.64911518926206,
+      171.30985956606656,
+      164.4510554438052,
+      158.71338189166525,
+      165.33695718516475,
+      166.50483902640966,
+      159.53402809474778,
+      160.74325063954228,
+      167.0516174979832,
+      164.55641705056897,
+      164.8442681354025,
+      159.82625015922216,
+      160.62031190291694,
+      164.32070458453634,
+      166.19685629139775,
+      163.3895661727242,
+      166.44251781961194,
+      163.99882971722147,
+      154.98597750456437,
+      168.99976017164147,
+      158.50623520560887,
+      163.9018312537152,
+      168.5578682940939,
+      160.35502425484034,
+      162.6333465576172,
+      159.38297006358272,
+      161.6503962641177,
+      161.52052273957625,
+      168.53355639913806,
+      168.34817803424338,
+      158.3993550176206,
+      164.79625635561734,
+      163.51175324813178,
+      160.0160771245542,
+      169.7202901425569,
+      157.25187882133153,
+      162.29227679708728,
+      159.61323215650475,
+      169.888335518215,
+      173.5012147322945,
+      167.3519054910411,
+      162.04687732198963,
+      168.23322030772334,
+      170.4348426487135,
+      161.60689312478772,
+      164.22859921662703,
+      167.94074050239894,
+      163.0165783426036,
+      166.0641632080078,
+      161.8503942074983,
+      162.3886380402938,
+      174.18869814665422,
+      166.0183964604917,
+      163.4695534084154,
+      162.15803959058678,
+      173.1189313142196,
+      168.69280873174253,
+      155.61518063752547,
+      170.633032757303,
+      157.8578302134638,
+      153.83132370658544,
+      166.28401847507644,
+      164.00414309294328,
+      173.86175537109375,
+      168.74292224386463,
+      159.0027154010275,
+      159.798187919285,
+      164.13908187202784,
+      173.4056794539742,
+      148.8592287146527,
+      155.45355987548828,
+      170.45647496762484,
+      161.11185189952022,
+      167.01305422575578,
+      158.35613283903703,
+      157.87554434071416,
+      157.58337667713994,
+      162.28641244639522,
+      157.5054450657057,
+      170.3122379468835,
+      161.46102872102156,
+      159.33287313710088,
+      174.39174220872962
+    ],
+    "val_losses": [
+      255.97056325276694,
+      255.99921162923178,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244,
+      255.99998728434244
+    ],
+    "best_epoch": 1,
+    "final_train_loss": 174.39174220872962
+  },
+  "c3": {
+    "scores": [
+      {
+        "window_id": 0,
+        "window_name": "W_000_010",
+        "timestamp_start": "2024-01-15T09:43:00",
+        "timestamp_end": "2024-01-17T03:51:00",
+        "reconstruction_error": 216.0,
+        "events_in_window": [
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 1,
+        "window_name": "W_005_015",
+        "timestamp_start": "2024-01-16T07:41:00",
+        "timestamp_end": "2024-01-18T19:02:00",
+        "reconstruction_error": 283.9999694824219,
+        "events_in_window": [
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 2,
+        "window_name": "W_010_020",
+        "timestamp_start": "2024-01-17T22:04:00",
+        "timestamp_end": "2024-01-19T17:31:00",
+        "reconstruction_error": 247.99998474121094,
+        "events_in_window": [
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 3,
+        "window_name": "W_015_025",
+        "timestamp_start": "2024-01-18T19:58:00",
+        "timestamp_end": "2024-01-20T15:19:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 4,
+        "window_name": "W_020_030",
+        "timestamp_start": "2024-01-19T18:20:00",
+        "timestamp_end": "2024-01-20T18:46:00",
+        "reconstruction_error": 283.9999694824219,
+        "events_in_window": [
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 5,
+        "window_name": "W_025_035",
+        "timestamp_start": "2024-01-20T15:44:00",
+        "timestamp_end": "2024-01-21T00:30:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 6,
+        "window_name": "W_030_040",
+        "timestamp_start": "2024-01-20T20:10:00",
+        "timestamp_end": "2024-01-21T06:08:00",
+        "reconstruction_error": 282.0000305175781,
+        "events_in_window": [
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 7,
+        "window_name": "W_035_045",
+        "timestamp_start": "2024-01-21T01:36:00",
+        "timestamp_end": "2024-01-21T09:50:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 8,
+        "window_name": "W_040_050",
+        "timestamp_start": "2024-01-21T06:30:00",
+        "timestamp_end": "2024-01-21T13:43:00",
+        "reconstruction_error": 286.0000305175781,
+        "events_in_window": [
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 9,
+        "window_name": "W_045_055",
+        "timestamp_start": "2024-01-21T10:31:00",
+        "timestamp_end": "2024-01-21T16:57:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 10,
+        "window_name": "W_050_060",
+        "timestamp_start": "2024-01-21T15:06:00",
+        "timestamp_end": "2024-01-21T22:18:00",
+        "reconstruction_error": 247.99998474121094,
+        "events_in_window": [
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 11,
+        "window_name": "W_055_065",
+        "timestamp_start": "2024-01-21T18:18:00",
+        "timestamp_end": "2024-01-22T20:31:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 12,
+        "window_name": "W_060_070",
+        "timestamp_start": "2024-01-21T23:09:00",
+        "timestamp_end": "2024-01-23T18:51:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 13,
+        "window_name": "W_065_075",
+        "timestamp_start": "2024-01-22T20:50:00",
+        "timestamp_end": "2024-01-25T09:48:00",
+        "reconstruction_error": 282.0000305175781,
+        "events_in_window": [
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 14,
+        "window_name": "W_070_080",
+        "timestamp_start": "2024-01-24T13:18:00",
+        "timestamp_end": "2024-01-26T08:01:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 15,
+        "window_name": "W_075_085",
+        "timestamp_start": "2024-01-25T10:19:00",
+        "timestamp_end": "2024-01-27T05:35:00",
+        "reconstruction_error": 219.99998474121094,
+        "events_in_window": [
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 16,
+        "window_name": "W_080_090",
+        "timestamp_start": "2024-01-26T08:42:00",
+        "timestamp_end": "2024-01-27T10:43:00",
+        "reconstruction_error": 218.0,
+        "events_in_window": [
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 17,
+        "window_name": "W_085_095",
+        "timestamp_start": "2024-01-27T06:14:00",
+        "timestamp_end": "2024-01-27T14:33:00",
+        "reconstruction_error": 216.0,
+        "events_in_window": [
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 18,
+        "window_name": "W_090_100",
+        "timestamp_start": "2024-01-27T11:25:00",
+        "timestamp_end": "2024-01-27T18:33:00",
+        "reconstruction_error": 283.9999694824219,
+        "events_in_window": [
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 19,
+        "window_name": "W_095_105",
+        "timestamp_start": "2024-01-27T15:01:00",
+        "timestamp_end": "2024-01-27T22:22:00",
+        "reconstruction_error": 247.99998474121094,
+        "events_in_window": [
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 20,
+        "window_name": "W_100_110",
+        "timestamp_start": "2024-01-27T18:46:00",
+        "timestamp_end": "2024-01-28T01:22:00",
+        "reconstruction_error": 216.0,
+        "events_in_window": [
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 21,
+        "window_name": "W_105_115",
+        "timestamp_start": "2024-01-27T23:22:00",
+        "timestamp_end": "2024-01-28T05:12:00",
+        "reconstruction_error": 247.99998474121094,
+        "events_in_window": [
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 22,
+        "window_name": "W_110_120",
+        "timestamp_start": "2024-01-28T01:33:00",
+        "timestamp_end": "2024-01-28T09:18:00",
+        "reconstruction_error": 247.99998474121094,
+        "events_in_window": [
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 23,
+        "window_name": "W_115_125",
+        "timestamp_start": "2024-01-28T05:24:00",
+        "timestamp_end": "2024-01-28T15:04:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 24,
+        "window_name": "W_120_130",
+        "timestamp_start": "2024-01-28T10:32:00",
+        "timestamp_end": "2024-01-28T20:11:00",
+        "reconstruction_error": 252.0,
+        "events_in_window": [
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 25,
+        "window_name": "W_125_135",
+        "timestamp_start": "2024-01-28T15:36:00",
+        "timestamp_end": "2024-01-28T23:14:00",
+        "reconstruction_error": 283.9999694824219,
+        "events_in_window": [
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 26,
+        "window_name": "W_130_140",
+        "timestamp_start": "2024-01-28T21:24:00",
+        "timestamp_end": "2024-01-29T22:06:00",
+        "reconstruction_error": 247.99998474121094,
+        "events_in_window": [
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 27,
+        "window_name": "W_135_145",
+        "timestamp_start": "2024-01-29T00:40:00",
+        "timestamp_end": "2024-01-30T20:53:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 28,
+        "window_name": "W_140_150",
+        "timestamp_start": "2024-01-29T22:20:00",
+        "timestamp_end": "2024-01-31T18:45:00",
+        "reconstruction_error": 252.0,
+        "events_in_window": [
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK"
+        ],
+        "is_baseline": true,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 29,
+        "window_name": "W_145_155",
+        "timestamp_start": "2024-01-30T22:07:00",
+        "timestamp_end": "2024-01-31T20:59:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "MISRA_CHECK",
+          "REVIEW",
+          "TEST_RUN",
+          "COMMIT",
+          "MISRA_CHECK",
+          "TEST_RUN",
+          "TEST_RUN",
+          "RELEASE",
+          "TEST_RUN",
+          "TEST_RUN"
+        ],
+        "is_baseline": false,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 30,
+        "window_name": "W_150_160",
+        "timestamp_start": "2024-01-31T19:41:00",
+        "timestamp_end": "2024-02-01T00:18:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "TEST_RUN",
+          "TEST_RUN",
+          "RELEASE",
+          "TEST_RUN",
+          "TEST_RUN",
+          "TEST_RUN",
+          "COMMIT",
+          "TEST_RUN",
+          "TEST_RUN",
+          "COMMIT"
+        ],
+        "is_baseline": false,
+        "anomaly_label": "skip_flow_start",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 31,
+        "window_name": "W_155_165",
+        "timestamp_start": "2024-01-31T21:31:00",
+        "timestamp_end": "2024-02-01T03:12:00",
+        "reconstruction_error": 286.0000305175781,
+        "events_in_window": [
+          "TEST_RUN",
+          "COMMIT",
+          "TEST_RUN",
+          "TEST_RUN",
+          "COMMIT",
+          "RELEASE",
+          "REVIEW",
+          "REVIEW",
+          "MISRA_CHECK",
+          "COMMIT"
+        ],
+        "is_baseline": false,
+        "anomaly_label": "skip_flow_start",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 32,
+        "window_name": "W_160_170",
+        "timestamp_start": "2024-02-01T00:20:00",
+        "timestamp_end": "2024-02-01T04:58:00",
+        "reconstruction_error": 247.99998474121094,
+        "events_in_window": [
+          "RELEASE",
+          "REVIEW",
+          "REVIEW",
+          "MISRA_CHECK",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "REVIEW",
+          "RELEASE",
+          "COMMIT"
+        ],
+        "is_baseline": false,
+        "anomaly_label": "skip_review_test",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 33,
+        "window_name": "W_165_175",
+        "timestamp_start": "2024-02-01T03:42:00",
+        "timestamp_end": "2024-02-01T07:09:00",
+        "reconstruction_error": 286.0000305175781,
+        "events_in_window": [
+          "COMMIT",
+          "COMMIT",
+          "REVIEW",
+          "RELEASE",
+          "COMMIT",
+          "REVIEW",
+          "TEST_RUN",
+          "RELEASE",
+          "REVIEW",
+          "RELEASE"
+        ],
+        "is_baseline": false,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 34,
+        "window_name": "W_170_180",
+        "timestamp_start": "2024-02-01T05:01:00",
+        "timestamp_end": "2024-02-01T08:33:00",
+        "reconstruction_error": 283.9999694824219,
+        "events_in_window": [
+          "REVIEW",
+          "TEST_RUN",
+          "RELEASE",
+          "REVIEW",
+          "RELEASE",
+          "COMMIT",
+          "TEST_RUN",
+          "COMMIT",
+          "TEST_RUN",
+          "RELEASE"
+        ],
+        "is_baseline": false,
+        "anomaly_label": "normal",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 35,
+        "window_name": "W_175_185",
+        "timestamp_start": "2024-02-01T07:13:00",
+        "timestamp_end": "2024-02-01T12:04:00",
+        "reconstruction_error": 249.99998474121094,
+        "events_in_window": [
+          "COMMIT",
+          "TEST_RUN",
+          "COMMIT",
+          "TEST_RUN",
+          "RELEASE",
+          "COMMIT",
+          "TEST_RUN",
+          "COMMIT",
+          "TEST_RUN",
+          "COMMIT"
+        ],
+        "is_baseline": false,
+        "anomaly_label": "burst_commit",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 36,
+        "window_name": "W_180_190",
+        "timestamp_start": "2024-02-01T09:07:00",
+        "timestamp_end": "2024-02-01T12:19:00",
+        "reconstruction_error": 219.99998474121094,
+        "events_in_window": [
+          "COMMIT",
+          "TEST_RUN",
+          "COMMIT",
+          "TEST_RUN",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT"
+        ],
+        "is_baseline": false,
+        "anomaly_label": "burst_commit",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 37,
+        "window_name": "W_185_195",
+        "timestamp_start": "2024-02-01T12:07:00",
+        "timestamp_end": "2024-02-01T12:34:00",
+        "reconstruction_error": 190.00001525878906,
+        "events_in_window": [
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT"
+        ],
+        "is_baseline": false,
+        "anomaly_label": "burst_commit",
+        "above_ucl": false,
+        "warning_zone": false
+      },
+      {
+        "window_id": 38,
+        "window_name": "W_190_200",
+        "timestamp_start": "2024-02-01T12:22:00",
+        "timestamp_end": "2024-02-01T14:00:00",
+        "reconstruction_error": 219.99998474121094,
+        "events_in_window": [
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "COMMIT",
+          "TEST_RUN"
+        ],
+        "is_baseline": false,
+        "anomaly_label": "burst_commit",
+        "above_ucl": false,
+        "warning_zone": false
+      }
+    ],
+    "baseline_stats": {
+      "mu_baseline": 252.2068870807516,
+      "sigma_baseline": 21.754112022996644,
+      "ucl": 317.46922314974154,
+      "lcl": 0.0,
+      "n_baseline_samples": 29
+    }
+  },
+  "rca": {
+    "failed_test": "TC_006",
+    "step1_localization": {
+      "test_result_node": "TR_TC_006",
+      "status": "FAIL"
+    },
+    "step2_backward_trace": {
+      "requirement": "LLR_006",
+      "code_component": "FUNC_fault_handle_critical",
+      "traversal_path": [
+        "TC_006",
+        "TR_TC_006",
+        "LLR_006",
+        "FUNC_fault_handle_critical"
+      ]
+    },
+    "step3_effect_radius": {
+      "directly_affected": [
+        "FUNC_run_nav_cycle"
+      ],
+      "transitively_affected": [
+        "FUNC_fault_get_active",
+        "FUNC_fault_handle_critical",
+        "FUNC_fault_init",
+        "FUNC_fault_log",
+        "FUNC_main"
+      ],
+      "total_components_at_risk": 6
+    },
+    "step4_temporal_context": {
+      "recent_commits": [],
+      "time_window_hours": 72
+    },
+    "step5_engineers": {
+      "suspect_engineers": [
+        "Alice",
+        "Bob",
+        "Carol",
+        "Dave"
+      ],
+      "modification_timeline": []
+    },
+    "root_cause_hypothesis": "Likely regression in critical fault handling and its dependent call path, introduced by recent modifications.",
+    "recommended_actions": [
+      "Re-run MISRA and unit tests on suspect components only to shorten feedback loop.",
+      "Perform focused peer review on functions in direct effect radius.",
+      "Add targeted regression test for failing requirement before merge."
+    ],
+    "mttd_seconds": 0.003
+  }
+}

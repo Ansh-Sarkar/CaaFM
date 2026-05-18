@@ -1,0 +1,39 @@
+misra_rules:
+  enabled_categories: [mandatory, required, advisory]
+  rule_sets: [MISRA_C_2012]
+
+hypergraph:
+  layer_colors:
+    normative: "#E74C3C"
+    specification: "#3498DB"
+    implementation: "#2ECC71"
+    verification: "#F39C12"
+    process: "#9B59B6"
+
+gnn:
+  hidden_dim: 64
+  num_layers: 3
+  dropout: 0.3
+  learning_rate: 0.001
+  epochs: 100
+  anomaly_threshold_k: 3.0
+
+c3_charts:
+  baseline_window: 50
+  control_limit_k: 3.0
+  update_interval_seconds: 2
+
+ltl:
+  rules:
+    - id: LTL_001
+      name: "Review before merge"
+      formula: "G(merge(c) -> F_past(review(c)))"
+      description: "Every code merge must be preceded by a review"
+    - id: LTL_002
+      name: "Test after commit"
+      formula: "G(commit(c) -> F(test_execution(c)))"
+      description: "Every commit must eventually trigger a test run"
+    - id: LTL_003
+      name: "MISRA check before release"
+      formula: "G(release(c) -> F_past(misra_check_passed(c)))"
+      description: "Release only if MISRA check passed"
