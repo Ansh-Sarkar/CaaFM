@@ -1,11 +1,7 @@
-"""Tests for MISRA checker over dummy avionics module."""
-
-from __future__ import annotations
-
 from pathlib import Path
-
-from src.layer1_normative.misra_rules import MISRA_RULES_DB
+from __future__ import annotations
 from src.layer3_implementation.c_parser import CParser
+from src.layer1_normative.misra_rules import MISRA_RULES_DB
 from src.layer4_verification.misra_checker import MISRAChecker
 
 
@@ -45,7 +41,7 @@ def test_each_checker_method_finds_its_target_rule() -> None:
 
 def test_false_positive_clean_code_returns_no_violations(tmp_path: Path) -> None:
     src = tmp_path / "src"
-    src.mkdir(parents=True, exist_ok=True)
+    src.mkdir(parents = True, exist_ok = True)
     (src / "clean.c").write_text(
         "static int add(int a, int b) {\n"
         "    int c = a + b;\n"

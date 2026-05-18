@@ -1,16 +1,11 @@
-"""Tests for GNN model, trainer, and anomaly scorer."""
-
-from __future__ import annotations
-
-import pytest
 import torch
-
-pytest.importorskip("torch_geometric")
-
+import pytest
+from __future__ import annotations
+from src.gnn.trainer import GNNTrainer
 from src.gnn.anomaly_scorer import AnomalyScorer
 from src.gnn.model import GraphAutoencoder, HypergraphGCNEncoder
-from src.gnn.trainer import GNNTrainer
 
+pytest.importorskip("torch_geometric")
 
 def _simple_temporal_sequence() -> list[dict]:
     seq = []

@@ -1,11 +1,6 @@
-"""Unit tests for ComplianceHypergraph core behavior."""
-
-from __future__ import annotations
-
-from pathlib import Path
-
 import numpy as np
-
+from pathlib import Path
+from __future__ import annotations
 from src.hypergraph.core import ComplianceHypergraph, HyperEdge, HyperVertex
 
 
