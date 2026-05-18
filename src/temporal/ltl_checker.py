@@ -1,15 +1,8 @@
-"""LTL-inspired process compliance checker for CaaFM process traces."""
-
 from __future__ import annotations
-
 from datetime import datetime, timedelta
 
 
 class LTLChecker:
-    """
-    Linear Temporal Logic process compliance verification.
-    """
-
     def __init__(self, process_events: list[dict], config: dict):
         self.events = sorted(process_events, key=lambda e: e["timestamp"])
         self.config = config

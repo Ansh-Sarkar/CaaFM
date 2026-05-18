@@ -1,10 +1,6 @@
-"""Description logic reasoner for MISRA-C DCCO ontology."""
-
-from __future__ import annotations
-
-from pathlib import Path
 from typing import Any
-
+from pathlib import Path
+from __future__ import annotations
 from owlready2 import Thing, get_ontology, sync_reasoner, sync_reasoner_pellet
 
 

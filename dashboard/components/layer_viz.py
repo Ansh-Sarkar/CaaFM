@@ -1,13 +1,9 @@
-"""Publication-quality visualizations for CaaFM layer architecture."""
-
-from __future__ import annotations
-
-from pathlib import Path
-
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, Rectangle
 import numpy as np
 import seaborn as sns
+from pathlib import Path
+import matplotlib.pyplot as plt
+from __future__ import annotations
+from matplotlib.patches import FancyArrowPatch, Rectangle
 
 
 def plot_layer_architecture_diagram(output_path: str) -> None:

@@ -1,34 +1,27 @@
-#!/usr/bin/env python3
-"""
-CaaFM Pipeline Orchestrator.
-"""
-
-from __future__ import annotations
-
-import argparse
 import json
-from pathlib import Path
 import time
-
 import yaml
+import argparse
+from pathlib import Path
+from rich.panel import Panel
+from rich.table import Table
 from rich import print as rprint
 from rich.console import Console
-from rich.panel import Panel
-from rich.progress import BarColumn, Progress, SpinnerColumn, TextColumn
-from rich.table import Table
-
-from src.c3_charts.control_charts import C3ChartGenerator
-from src.gnn.anomaly_scorer import AnomalyScorer
-from src.gnn.model import GraphAutoencoder
+from __future__ import annotations
 from src.gnn.trainer import GNNTrainer
-from src.hypergraph.builder import HypergraphBuilder
-from src.layer1_normative.misra_rules import MISRA_RULES_DB
-from src.layer3_implementation.c_parser import CParser
-from src.layer4_verification.misra_checker import MISRAChecker
-from src.layer5_process.process_graph import ProcessLayer
-from src.ontology.dl_reasoner import DLReasoner
 from src.rca.rca_engine import RCAEngine
+from src.gnn.model import GraphAutoencoder
+from src.ontology.dl_reasoner import DLReasoner
 from src.temporal.ltl_checker import LTLChecker
+from src.gnn.anomaly_scorer import AnomalyScorer
+from src.hypergraph.builder import HypergraphBuilder
+from src.layer3_implementation.c_parser import CParser
+from src.c3_charts.control_charts import C3ChartGenerator
+from src.layer5_process.process_graph import ProcessLayer
+from src.layer1_normative.misra_rules import MISRA_RULES_DB
+from src.layer4_verification.misra_checker import MISRAChecker
+from rich.progress import BarColumn, Progress, SpinnerColumn, TextColumn
+
 
 console = Console()
 

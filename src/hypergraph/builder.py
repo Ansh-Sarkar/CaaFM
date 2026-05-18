@@ -1,22 +1,17 @@
-"""End-to-end builder for the 5-layer CaaFM ComplianceHypergraph."""
-
-from __future__ import annotations
-
-import json
-from pathlib import Path
-from typing import Any
-
 import yaml
-
-from src.hypergraph.core import ComplianceHypergraph, HyperEdge, HyperVertex
-from src.layer1_normative.misra_ontology import NormativeLayer
-from src.layer1_normative.misra_rules import MISRA_RULES_DB
-from src.layer2_specification.spec_graph import SpecificationLayer
-from src.layer3_implementation.c_parser import CParser
-from src.layer3_implementation.impl_graph import ImplementationLayer
-from src.layer4_verification.misra_checker import MISRAChecker
+import json
+from typing import Any
+from pathlib import Path
+from __future__ import annotations
 from src.layer4_verification.vv_graph import VVLayer
+from src.layer3_implementation.c_parser import CParser
 from src.layer5_process.process_graph import ProcessLayer
+from src.layer1_normative.misra_rules import MISRA_RULES_DB
+from src.layer1_normative.misra_ontology import NormativeLayer
+from src.layer4_verification.misra_checker import MISRAChecker
+from src.layer2_specification.spec_graph import SpecificationLayer
+from src.layer3_implementation.impl_graph import ImplementationLayer
+from src.hypergraph.core import ComplianceHypergraph, HyperEdge, HyperVertex
 
 
 class HypergraphBuilder:

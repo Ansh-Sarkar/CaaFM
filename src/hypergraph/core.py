@@ -1,13 +1,9 @@
-"""Mathematical core structures for the CaaFM compliance hypergraph."""
-
-from __future__ import annotations
-
-from dataclasses import dataclass, field
 import pickle
-from typing import Any
-
-import networkx as nx
 import numpy as np
+import networkx as nx
+from typing import Any
+from __future__ import annotations
+from dataclasses import dataclass, field
 
 
 @dataclass

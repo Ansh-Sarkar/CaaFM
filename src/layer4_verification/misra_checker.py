@@ -1,11 +1,7 @@
-"""Pattern-oriented MISRA checker for the dummy avionics C module."""
-
-from __future__ import annotations
-
 import re
 from pathlib import Path
 from typing import Callable
-
+from __future__ import annotations
 from src.layer3_implementation.c_parser import CParser
 
 

@@ -1,10 +1,7 @@
-"""Structured MISRA-C:2012 rule database for CaaFM Layer 1."""
-
-from __future__ import annotations
-
-from dataclasses import dataclass
 from enum import Enum
 from typing import Iterable
+from dataclasses import dataclass
+from __future__ import annotations
 
 
 class MISRACategory(Enum):

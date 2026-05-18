@@ -1,12 +1,7 @@
-"""Layer 2 specification graph construction for CaaFM."""
-
-from __future__ import annotations
-
 import json
 from pathlib import Path
-
 from pyvis.network import Network
-
+from __future__ import annotations
 from src.hypergraph.core import ComplianceHypergraph, HyperEdge, HyperVertex
 
 

@@ -1,12 +1,8 @@
-"""Layer 3 implementation graph builder."""
-
-from __future__ import annotations
-
 import numpy as np
 from pyvis.network import Network
-
-from src.hypergraph.core import ComplianceHypergraph, HyperEdge, HyperVertex
+from __future__ import annotations
 from src.layer3_implementation.c_parser import CParser
+from src.hypergraph.core import ComplianceHypergraph, HyperEdge, HyperVertex
 
 
 class ImplementationLayer:

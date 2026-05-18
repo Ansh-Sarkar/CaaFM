@@ -1,16 +1,11 @@
-"""Streamlit dashboard for CaaFM end-to-end demo."""
-
-from __future__ import annotations
-
 import json
-from pathlib import Path
-import subprocess
 import time
-
+import subprocess
 import pandas as pd
-import plotly.express as px
 import streamlit as st
-
+from pathlib import Path
+import plotly.express as px
+from __future__ import annotations
 from dashboard.components.c3_viz import render_c3_chart_live, render_layer_stats, render_violation_card
 
 st.set_page_config(page_title="CaaFM Dashboard", page_icon=":satellite:", layout="wide")

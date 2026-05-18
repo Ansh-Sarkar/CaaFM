@@ -1,19 +1,15 @@
-"""GNN models for process-layer anomaly detection in CaaFM."""
-
-from __future__ import annotations
-
+import torch
 import warnings
+import torch.nn as nn
+import torch.nn.functional as F
+from __future__ import annotations
+from torch_geometric.nn import GATConv, GCNConv
 
 warnings.filterwarnings(
     "ignore",
     message="Failing to pass a value to the 'type_params' parameter",
     category=DeprecationWarning,
 )
-
-import torch
-import torch.nn as nn
-import torch.nn.functional as F
-from torch_geometric.nn import GATConv, GCNConv
 
 
 class HypergraphGCNEncoder(nn.Module):

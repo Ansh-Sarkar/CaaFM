@@ -1,14 +1,10 @@
-"""C3 chart generation utilities for compliance monitoring."""
-
-from __future__ import annotations
-
-from collections import Counter
-
-import matplotlib.patches as mpatches
-import matplotlib.pyplot as plt
 import numpy as np
 import plotly.express as px
+from collections import Counter
+import matplotlib.pyplot as plt
 import plotly.graph_objects as go
+from __future__ import annotations
+import matplotlib.patches as mpatches
 from plotly.subplots import make_subplots
 
 

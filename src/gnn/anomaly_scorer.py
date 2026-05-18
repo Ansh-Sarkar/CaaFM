@@ -1,11 +1,7 @@
-"""Anomaly scoring utilities for GNN reconstruction errors."""
-
-from __future__ import annotations
-
 import numpy as np
-
-from src.gnn.model import GraphAutoencoder
+from __future__ import annotations
 from src.gnn.trainer import GNNTrainer
+from src.gnn.model import GraphAutoencoder
 
 
 class AnomalyScorer:

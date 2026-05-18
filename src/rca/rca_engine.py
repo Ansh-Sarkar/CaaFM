@@ -1,9 +1,6 @@
-"""Root cause analysis engine using compliance hypergraph traversal."""
-
-from __future__ import annotations
-
-from datetime import datetime, timedelta
 from time import perf_counter
+from __future__ import annotations
+from datetime import datetime, timedelta
 
 
 class RCAEngine:

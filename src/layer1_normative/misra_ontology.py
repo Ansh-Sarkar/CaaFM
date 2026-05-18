@@ -1,16 +1,11 @@
-"""Normative Layer graph/hypergraph builder for MISRA-C:2012."""
-
-from __future__ import annotations
-
-from dataclasses import asdict
-from pathlib import Path
-from typing import Any
-
-import hypernetx as hnx
-import networkx as nx
 import numpy as np
+import networkx as nx
+from typing import Any
+import hypernetx as hnx
+from pathlib import Path
+from dataclasses import asdict
 from pyvis.network import Network
-
+from __future__ import annotations
 from .misra_rules import MISRARule, MISRA_RULES_DB, MISRACategory
 
 

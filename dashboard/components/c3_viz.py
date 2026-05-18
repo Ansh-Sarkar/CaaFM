@@ -1,9 +1,6 @@
-"""Reusable Streamlit rendering helpers for C3 and layer stats."""
-
-from __future__ import annotations
-
-import plotly.graph_objects as go
 import streamlit as st
+import plotly.graph_objects as go
+from __future__ import annotations
 
 
 def render_c3_chart_live(scores: list[dict], baseline_stats: dict, new_point: dict = None) -> go.Figure:

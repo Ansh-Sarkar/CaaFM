@@ -1,12 +1,7 @@
-"""Training utilities for CaaFM GNN-based process anomaly detection."""
-
-from __future__ import annotations
-
-from datetime import datetime
-
 import torch
+from datetime import datetime
+from __future__ import annotations
 from torch_geometric.data import Data
-
 from src.gnn.model import GraphAutoencoder
 
 

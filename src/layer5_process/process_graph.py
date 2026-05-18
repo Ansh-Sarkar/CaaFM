@@ -1,13 +1,8 @@
-"""Layer 5 process graph and synthetic event timeline."""
-
-from __future__ import annotations
-
 import random
-from datetime import datetime, timedelta
 from pathlib import Path
-
 import plotly.express as px
-
+from __future__ import annotations
+from datetime import datetime, timedelta
 from src.hypergraph.core import ComplianceHypergraph, HyperEdge, HyperVertex
 
 
