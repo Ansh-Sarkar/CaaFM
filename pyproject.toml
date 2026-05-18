@@ -9,7 +9,7 @@ description = "Compliance-as-a-Formal-Model for MISRA-C hypergraph-based complia
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
-  { name = "CaaFM Research Team" }
+  { name = "Ansh Sarkar" }
 ]
 dependencies = []
 
